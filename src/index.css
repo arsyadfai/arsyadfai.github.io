@@ -150,3 +150,14 @@
 .career-note .person-link{margin-top:20px;color:var(--accent);font-size:14px;gap:8px}
 @media(max-width:899px){.portfolio-word.is-id,.portfolio-outline.is-id{font-size:16.3vw}.person-name>.person-first,.person-name>.person-last{display:inline}.career-note h3{font-size:35px}}
 @media(max-width:650px){.portfolio-word.is-id,.portfolio-outline.is-id{font-size:16.35vw}.person-name>.person-first,.person-name>.person-last{display:inline}.career-note .person-link{justify-self:auto}}
+/* Keep the solid wordmark above the role and the primary name, even on shorter screens. */
+@media(min-width:900px){
+.hero-person{max-width:clamp(240px,31vw,425px);padding-bottom:29px}
+.hero-person .intro-role{display:inline-block;margin-bottom:12px;padding:3px 5px 3px 0;background:var(--paper)}
+.person-name{font-size:clamp(44px,5.06vw,75px);margin-bottom:14px}
+.person-copy{max-width:370px;font-size:clamp(14px,1.13vw,17px);line-height:1.47;margin-bottom:16px}
+.person-link span{width:35px;height:35px}
+}
+@media(min-width:900px) and (max-height:740px){
+.hero-title-layer{top:4%}.hero-person{padding-bottom:18px}.hero-person .intro-role{margin-bottom:8px}.person-name{font-size:clamp(37px,4.55vw,62px);margin-bottom:10px}.person-copy{font-size:14px;line-height:1.4;margin-bottom:11px}
+}
