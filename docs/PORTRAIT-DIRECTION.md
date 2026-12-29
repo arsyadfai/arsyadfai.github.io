@@ -10,3 +10,6 @@ The owner selected their first graduation photo instead of the outdoors composit
 
 ## Correct first portrait
 The owner clarified that the intended portrait is the original high-resolution red-background headshot, not the graduation event photograph. Display its unaltered source JPEG through a non-generative SVG red chroma key. The filter derives an opacity mask from red-minus-green chroma, erodes the mask slightly to remove fringe, and composites the source colors back through it. Preserve the compact gallery, wordmark fit and mobile layout.
+
+## ID card concept (selected by owner)
+The owner requested an original red-background portrait inside a hanging ID card. Preserve the headshot JPEG as supplied. The new editorial hero separates the full wordmark and name from the object instead of placing a large cutout over text. Draw an original cream credential, dark textile strap with stitch pattern, metal clasp, and red photo panel; light GSAP transforms support pointer/touch drag, elastic spring-back and keyboard nudge. No WebGL or additional runtime dependency. Reference: [Vercel interactive event badge](https://vercel.com/blog/building-an-interactive-3d-event-badge-with-react-three-fiber), used only as interaction inspiration.
