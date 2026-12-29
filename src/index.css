@@ -174,3 +174,107 @@
 .portfolio-letter{display:inline-block}
 .portfolio-outline{top:104%;-webkit-text-stroke:1px #bb4b3147}
 @media(max-width:899px){.hero-title-layer{--word-size:16vw}}
+
+/* Original side-profile photograph: a leaning, angled photographic panel.
+   The unretouched source breaks the frame using SVG clipping; no synthesized face. */
+.leaning-profile{left:59%;width:clamp(320px,39vw,613px);height:100%;bottom:0}
+.portrait-scene{height:95%;width:auto;max-width:100%;filter:drop-shadow(12px 10px 14px #1b261b1c);overflow:visible}
+.leaning-panel-shadow{fill:var(--accent)}
+.hero-side-note{max-width:135px;bottom:49px}
+.hero-title-layer{z-index:1}.leaning-profile{z-index:3}
+@media(min-width:900px){
+.selected-work{min-height:0;padding:24px 0 18px}
+.work-head{margin-bottom:17px;grid-template-columns:1.2fr .85fr auto;gap:20px}
+.work-head h2{font-size:clamp(39px,4.1vw,64px);margin-top:8px}
+.work-head>p{font-size:13px;line-height:1.5}
+.showcase{width:min(940px,67vw);height:clamp(340px,43vh,425px);min-height:340px;grid-template-columns:49% 51%}
+.horizontal-track{gap:20px}
+.showcase-copy{padding:clamp(20px,2.3vw,39px);gap:8px}
+.showcase-title h3{font-size:clamp(33px,3.35vw,53px);margin:8px 0 12px}
+.showcase-title p{font-size:clamp(13px,1.1vw,16px);line-height:1.48}
+.showcase-lower .tags{margin-bottom:10px;gap:5px}
+.showcase-lower .tags span{font-size:10px;padding:4px 7px}
+.showcase-links .project-link{padding:7px 0;font-size:11px}
+.showcase-links .primary-link{padding:8px 11px}
+.contribution{padding-top:9px;margin-top:7px}
+.visual-body .feature-visual-brand{font-size:clamp(22px,2.6vw,37px)}
+.visual-body .product-ui{transform:rotate(-4deg);width:95%}
+.visual-body .nexora-type{font-size:clamp(35px,5vw,73px)}
+.visual-body .nexora-visual{padding:5px 13px}
+.visual-body .terminal-card p{font-size:clamp(10px,.86vw,13px);padding:5px}
+.visual-body .feature-visual{padding:35px 5px 15px}
+.visual-body .ui-body{padding:9px 7px}
+.visual-body .ui-main{min-height:0}
+.visual-body .ui-balance{padding:9px}
+.visual-body .ui-balance strong{font-size:clamp(18px,1.9vw,27px)}
+.visual-body .ui-chart{min-height:62px;padding:5px}
+.visual-body .ui-bars{height:35px}
+.visual-body .ui-donut{width:46px;height:46px}
+.visual-body .ui-donut strong{width:34px;height:34px;font-size:10px}
+.work-footer{margin-top:12px}
+}
+@media(max-width:899px){
+.leaning-profile{left:auto;transform:none;width:100%;height:clamp(310px,77vw,590px);margin-top:15px}
+.portrait-scene{height:100%;width:auto;max-width:95%}
+.showcase{width:calc(100vw - 2 * var(--margin) - 27px)}
+.showcase-visual{height:clamp(220px,48vw,350px)}
+.showcase-copy{min-height:300px;padding:20px}
+.showcase-title h3{font-size:clamp(31px,6.2vw,51px)}
+.showcase-title p{font-size:14px}
+}
+@media(max-width:650px){
+.leaning-profile{height:clamp(300px,87vw,400px);margin-top:10px}
+.showcase{width:calc(100vw - 2 * var(--margin) - 23px)}
+.showcase-visual{height:230px}
+.showcase-copy{min-height:295px;padding:17px}
+.showcase-title h3{font-size:34px}
+.showcase-title p{font-size:13.5px}
+.showcase-lower .tags span{font-size:9px;padding:4px 6px}
+.visual-body .feature-visual{padding:27px 4px 9px}
+.visual-body .feature-visual-brand{font-size:21px}
+.visual-body .product-ui{transform:rotate(-3deg);width:95%}
+.visual-body .ui-body{padding:5px}
+.visual-body .ui-balance{padding:7px}
+.visual-body .ui-chart{min-height:50px}
+.visual-body .ui-heading h4{font-size:10px}
+.visual-body .ui-heading p{font-size:8px}
+.visual-body .ui-bars{height:25px}
+}
+@media(max-width:360px){.leaning-profile{height:295px}.showcase-visual{height:205px}.showcase-title h3{font-size:31px}.showcase-copy{padding:15px}}
+@media(min-width:900px){
+.visual-body .feature-visual{padding:38px 5px 24px}
+.visual-body .product-ui{transform:rotate(-3deg) scale(.87);transform-origin:center}
+}
+@media(max-width:650px){.visual-body .product-ui{transform:rotate(-3deg) scale(.90);transform-origin:center}}
+.ticker-inner b{color:#f4c7a9;font-family:var(--display);font-weight:400}
+.mobile-full-description{display:none}
+@media(max-width:650px){
+.leaning-profile{height:clamp(270px,74vw,340px);margin-top:48px}
+.hero-title-layer{top:16px}
+.selected-work{padding:25px 0 18px}
+.work-head{margin-bottom:14px}
+.work-head h2{font-size:clamp(29px,7.1vw,41px)}
+.showcase-visual{height:180px}
+.showcase-copy{min-height:238px;padding:15px;gap:9px}
+.showcase-title h3{font-size:31px;margin:5px 0 9px}
+.showcase-title p{font-size:13px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.showcase-lower .tags{margin-bottom:8px;gap:4px}
+.showcase-lower .tags span{font-size:9px;padding:3px 5px}
+.showcase-links{gap:8px}
+.showcase-links .project-link{font-size:10px;padding:5px 0}
+.showcase-links .primary-link{padding:7px 8px}
+.contribution summary{font-size:11px}
+.contribution{margin-top:6px;padding-top:7px}
+.mobile-full-description{display:block}
+.visual-body .feature-visual-brand{font-size:19px}
+.visual-body .product-ui{transform:rotate(-3deg) scale(.72)}
+.visual-body .feature-visual{padding:23px 3px 6px}
+.visual-body .nexora-type{font-size:36px}
+.visual-body .terminal-card p{font-size:10px;padding:5px}
+.visual-body .nexora-caption{font-size:9px}
+}
+@media(max-width:360px){
+.leaning-profile{height:262px;margin-top:45px}
+.showcase-visual{height:165px}
+.showcase-title h3{font-size:28px}
+}
