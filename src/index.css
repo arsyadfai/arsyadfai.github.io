@@ -433,3 +433,42 @@
 .badge-hint b{line-height:1}
 @media(max-width:650px){.badge-scene{height:auto;min-height:385px;padding-bottom:10px}.badge-hint{margin-top:21px}}
 @media(max-width:360px){.badge-scene{height:auto;min-height:353px}.badge-hint{margin-top:20px}}
+
+/* Constrain the hero by content and screen width, not just viewport height.
+   Android desktop-site mode can report a very tall virtual viewport. */
+.id-hero .portfolio-word{clip-path:none}
+@media(min-width:900px){
+ .hero-new.id-hero{min-height:min(calc(100svh - 70px),calc(55vw + 150px),980px)}
+ .id-hero .portrait-stage{min-height:clamp(442px,min(calc(100svh - 210px),55vw),740px)}
+ .id-hero .hero-title-layer{margin-top:clamp(26px,min(7vh,4vw),88px)}
+ .id-hero .lanyard-strap{height:clamp(69px,min(15.5vh,11vw),175px)}
+}
+@media(min-width:900px) and (max-aspect-ratio:1/1){
+ .hero-new.id-hero{min-height:0}
+ .id-hero .hero-frame{flex:none}
+ .id-hero .portrait-stage{flex:none;min-height:clamp(442px,52vw,680px);grid-template-rows:auto 1fr}
+ .id-hero .hero-title-layer{margin-top:clamp(25px,4vw,50px)}
+ .id-hero .hero-person{align-self:center;padding-block:16px 24px}
+ .badge-scene{min-height:0}
+ .badge-orbit{inset:15% 3% 10%}
+ .id-hero .lanyard-strap{height:clamp(66px,9vw,110px)}
+ .badge-hint{margin-top:18px}
+}
+@media(hover:none),(pointer:coarse){
+ .horizontal-stage{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#d17b55 #415449;overscroll-behavior-x:contain}
+ .horizontal-track{transform:none!important}
+ .showcase{scroll-snap-align:start}
+ .ledger-row:hover{padding-left:0;background:transparent}
+}
+@media(max-width:899px){
+ .hero-new.id-hero{min-height:0}
+ .id-hero .hero-frame,.id-hero .portrait-stage{flex:none}
+ .badge-scene{min-height:0;height:auto;padding-bottom:15px}
+ .badge-hint{margin-top:18px}
+ .id-hero .hero-person{padding-top:19px}
+}
+@media(max-width:650px){
+ .id-hero .badge-scene{min-height:0;padding-bottom:13px}
+ .id-hero .hero-person .person-link{font-size:12px;gap:6px;grid-column:1/-1;justify-self:start;margin-top:12px}
+ .id-hero .hero-person .person-copy{grid-column:1/-1}
+}

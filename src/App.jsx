@@ -26,11 +26,11 @@ function HangingId({lang,paused}){
  },[paused])
  const swingBack=()=>{const el=assembly.current;if(!el)return;gsap.killTweensOf(el);gsap.to(el,{rotation:base,y:0,duration:paused?0:1.35,ease:'elastic.out(1,.37)',overwrite:true});if(card.current)gsap.to(card.current,{rotateY:0,rotateX:0,duration:.55,ease:'power3.out'})}
  const begin=e=>{if(paused||e.button>0)return;gsap.killTweensOf(assembly.current);drag.current={x:e.clientX,y:e.clientY,id:e.pointerId,rotation:Number(gsap.getProperty(assembly.current,'rotation'))||base};e.currentTarget.setPointerCapture(e.pointerId);setHeld(true)}
- const move=e=>{if(paused)return;let d=drag.current;if(d&&d.id===e.pointerId){let mobile=window.innerWidth<650;let delta=e.clientX-d.x;gsap.to(assembly.current,{rotation:gsap.utils.clamp(mobile?-9:-10,mobile?9:15,d.rotation-delta/12),duration:.16,ease:'power2.out',overwrite:true});return}
+ const move=e=>{if(paused)return;let d=drag.current;if(d&&d.id===e.pointerId){let mobile=window.matchMedia('(max-width: 650px), (pointer: coarse)').matches;let delta=e.clientX-d.x;gsap.to(assembly.current,{rotation:gsap.utils.clamp(mobile?-9:-10,mobile?9:15,d.rotation-delta/12),duration:.16,ease:'power2.out',overwrite:true});return}
   if(e.pointerType!=='mouse'||!card.current)return;let r=e.currentTarget.getBoundingClientRect();gsap.to(card.current,{rotateY:gsap.utils.clamp(-7,7,(e.clientX-r.left-r.width/2)/r.width*14),rotateX:gsap.utils.clamp(-5,5,-(e.clientY-r.top-r.height/2)/r.height*10),duration:.3,ease:'power2.out',overwrite:true})
  }
  const release=e=>{if(!drag.current)return;drag.current=null;setHeld(false);if(e.currentTarget.hasPointerCapture(e.pointerId))e.currentTarget.releasePointerCapture(e.pointerId);swingBack()}
- const nudge=dir=>{if(paused)return;gsap.killTweensOf(assembly.current);gsap.fromTo(assembly.current,{rotation:base},{rotation:dir>0?(window.innerWidth<650?9:14):-9,duration:.3,ease:'power2.out',onComplete:swingBack})}
+ const nudge=dir=>{if(paused)return;gsap.killTweensOf(assembly.current);gsap.fromTo(assembly.current,{rotation:base},{rotation:dir>0?(window.matchMedia('(max-width: 650px), (pointer: coarse)').matches?9:14):-9,duration:.3,ease:'power2.out',onComplete:swingBack})}
  const onKeys=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();nudge(e.key==='ArrowLeft'?1:-1)}else if(e.key==='Enter'||e.key===' '){e.preventDefault();nudge(1)}else if(e.key==='Escape')swingBack()}
  return <div className="badge-scene hero-intro2" aria-label={lang==='id'?'ID card interaktif Arrisyad Faizon':'Arrisyad Faizon interactive ID card'}>
    <div className="badge-coordinate mono" aria-hidden="true">AF / 26 <i/> PERSONAL ID</div>
@@ -80,15 +80,15 @@ function App(){
    let mm=gsap.matchMedia()
    mm.add('(prefers-reduced-motion: no-preference)',()=>{
     gsap.timeline({defaults:{duration:.95,ease:'power4.out'}})
-      .from('.portfolio-letter',{yPercent:115,rotate:4,stagger:.047,clearProps:'transform'})
-      .from('.hero-intro2',{y:19,opacity:0,stagger:.085,clearProps:'transform,opacity'},.36)
-    gsap.to('.portfolio-word',{yPercent:-10,scrollTrigger:{trigger:hero.current,start:'top top',end:'bottom top',scrub:.6}})
+      .from('.portfolio-letter',{y:16,opacity:.45,stagger:.035,clearProps:'transform,opacity'})
+      .from('.hero-intro2',{y:14,opacity:.65,stagger:.07,clearProps:'transform,opacity'},.22)
+    gsap.to('.portfolio-word',{yPercent:-5,scrollTrigger:{trigger:hero.current,start:'top top',end:'bottom top',scrub:.6}})
     gsap.to('.ticker-inner',{xPercent:-24,scrollTrigger:{trigger:'.ticker',start:'top bottom',end:'bottom top',scrub:1}})
     gsap.to(bar.current,{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.15}})
     gsap.utils.toArray('[data-reveal]').forEach(el=>gsap.from(el,{y:40,clipPath:'inset(0 0 12% 0)',duration:.8,ease:'power3.out',clearProps:'transform,clipPath',scrollTrigger:{trigger:el,start:'top 89%',once:true}}))
     gsap.to('.contact-big',{xPercent:-5,scrollTrigger:{trigger:'.contact-motion',start:'top bottom',end:'bottom top',scrub:1}})
    })
-   mm.add('(min-width: 900px) and (prefers-reduced-motion: no-preference)',()=>{
+   mm.add('(min-width: 900px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)',()=>{
     const distance=()=>Math.max(0,track.current.scrollWidth-stage.current.clientWidth)
     const nearest=(x)=>{let best=Infinity,index=0;Array.from(track.current.children).forEach((el,i)=>{const d=Math.abs(Math.min(distance(),el.offsetLeft-track.current.children[0].offsetLeft)-x);if(d<best){best=d;index=i}});return index}
     const tween=gsap.to(track.current,{x:()=>-distance(),ease:'none',scrollTrigger:{trigger:pin.current,start:'top top+=70',end:()=>'+='+Math.max(1,distance()),pin:true,scrub:.45,anticipatePin:1,invalidateOnRefresh:true,onUpdate:self=>{setActive(nearest(self.progress*distance()))}}})
@@ -115,7 +115,7 @@ function App(){
  <div className="horizontal-stage" ref={stage} onScroll={mobileScroll} aria-label={w.projectHelp}><div className="horizontal-track" ref={track}>
  {projects.map((p,i)=><article key={p.id} className={'showcase showcase-'+p.id} aria-label={localize(p.title,lang)} onFocusCapture={(e)=>{if(st.current&&active!==i&&e.target.matches(':focus-visible'))go(i)}}>
  <div className="showcase-visual"><div className="visual-top"><span className="mono">{w.panel} / {String(i+1).padStart(2,'0')}</span><span className="mono">{p.year} — {localize(p.label,lang).toUpperCase()}</span></div><div className="visual-body"><ProjectVisual p={p} lang={lang} t={t}/></div><span className="visual-bottom mono">{localize(p.status,lang)}</span><span className="project-ghost" aria-hidden="true">{String(i+1).padStart(2,'0')}</span></div>
- <div className="showcase-copy"><div className="showcase-title"><span className="mono">{localize(p.label,lang).toUpperCase()}</span><h3>{localize(p.title,lang)}<span>.</span></h3><p>{localize(p.description,lang)}</p></div><div className="showcase-lower"><div className="tags">{p.tags.map(tag=><span key={tag}>{tag}</span>)}</div><div className="showcase-links">{p.demo&&<Ext href={p.demo} className="project-link primary-link">{t.demo}</Ext>}{p.live&&<Ext href={p.live} className="project-link">{t.live}</Ext>}{p.code&&<Ext href={p.code} className="project-link">{w.code}</Ext>}</div><details className="contribution"><summary>{t.more}<ChevronDown size={16}/></summary><p className="mobile-full-description">{localize(p.description,lang)}</p><p>{localize(p.contribution,lang)}</p></details></div></div>
+ <div className="showcase-copy"><div className="showcase-title"><span className="mono">{localize(p.label,lang).toUpperCase()}</span><h3>{localize(p.title,lang)}<span>.</span></h3><p>{localize(p.description,lang)}</p></div><div className="showcase-lower"><div className="tags">{p.tags.map(tag=><span key={tag}>{tag}</span>)}</div><div className="showcase-links">{p.demo&&<Ext href={p.demo} className="project-link primary-link">{t.demo}</Ext>}{p.live&&<Ext href={p.live} className={"project-link"+(!p.demo?" primary-link":"")}>{t.live}</Ext>}{p.code&&<Ext href={p.code} className="project-link">{w.code}</Ext>}</div><details className="contribution"><summary>{t.more}<ChevronDown size={16}/></summary><p className="mobile-full-description">{localize(p.description,lang)}</p><p>{localize(p.contribution,lang)}</p></details></div></div>
  </article>)}
  </div></div><div className="work-footer"><div className="work-progress"><span style={{width:((active+1)/projects.length*100)+'%'}}/></div><span className="mono">{w.projectHelp}</span></div></section>
  <section id="about" className="about-motion"><div className="section-tag mono" data-reveal><i/>{w.about.toUpperCase()}</div><div className="about-layout"><div className="about-identity" data-reveal><span className="mono section-tag"><i/>{t.education}</span><h3>{t.eduTitle}</h3><p>{t.eduOrg}</p><strong>{lang==='id'?'3,53':'3.53'}<small>/ 4.00</small></strong><span className="mono">2026 · {lang==='id'?'JAWA TENGAH':'CENTRAL JAVA'}, INDONESIA</span></div><div><h2 className="statement">{w.statement.map((x,i)=><span data-reveal key={i} className={i>1?'accent-text':''}>{x}</span>)}</h2><p className="about-lead" data-reveal>{t.aboutCopy}</p><p className="about-short" data-reveal>{t.aboutCta}</p></div></div>
