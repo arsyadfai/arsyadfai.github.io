@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://arsyadfai-github-io.vercel.app/sitemap.xml
+Sitemap: https://portfolio.arcapada.my.id/sitemap.xml
