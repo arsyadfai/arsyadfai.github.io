@@ -4,3 +4,6 @@ GSAP animates the wordmark letter by letter and applies subtle independent scrol
 
 ## Original photo / compact exhibit revision
 The owner chose a real side-profile outdoor photo and rejected AI face regeneration. Use the original camera pixels, crop the screenshot to remove its mobile interface, and use SVG clipping as a compositional frame while preserving the person and real tree. The person appears to break out of a leaning photographic panel. The previous synthesized cutout is removed. Keep the gallery compact with the next project partially visible and use measured offsets for navigation, rather than full-viewport cards.
+
+## Return to the original graduation photo
+The owner selected their first graduation photo instead of the outdoors composition. Use camera pixels from the supplied screenshot, crop the surrounding phone UI, and hide the graduation backdrop with an SVG silhouette. The original face, suit and pose are never synthesized. Keep the compact horizontal exhibit and responsive wordmark fit.

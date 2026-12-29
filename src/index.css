@@ -278,3 +278,24 @@
 .showcase-visual{height:165px}
 .showcase-title h3{font-size:28px}
 }
+
+/* Authentic first graduation portrait. Preserve the original face and pose;
+   the SVG clips only background within the website composition. */
+.graduation-profile{left:56%;height:100%;width:clamp(275px,36vw,515px);bottom:0;z-index:3}
+.graduation-scene{height:97%;width:auto;max-width:100%;filter:drop-shadow(10px 12px 18px #20281c18)}
+@media(min-width:900px) and (max-height:740px){
+.graduation-profile{height:98%}
+.graduation-scene{height:97%}
+}
+@media(max-width:899px){
+.graduation-profile{left:auto;transform:none;width:100%;height:clamp(310px,75vw,530px);margin-top:34px;z-index:3}
+.graduation-scene{height:100%;width:auto;max-width:96%}
+}
+@media(max-width:650px){
+.graduation-profile{height:clamp(285px,79vw,360px);margin-top:43px}
+.graduation-scene{height:100%}
+.hero-title-layer{top:14px}
+}
+@media(max-width:360px){
+.graduation-profile{height:265px;margin-top:38px}
+}
