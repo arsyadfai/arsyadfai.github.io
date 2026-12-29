@@ -7,3 +7,6 @@ The owner chose a real side-profile outdoor photo and rejected AI face regenerat
 
 ## Return to the original graduation photo
 The owner selected their first graduation photo instead of the outdoors composition. Use camera pixels from the supplied screenshot, crop the surrounding phone UI, and hide the graduation backdrop with an SVG silhouette. The original face, suit and pose are never synthesized. Keep the compact horizontal exhibit and responsive wordmark fit.
+
+## Correct first portrait
+The owner clarified that the intended portrait is the original high-resolution red-background headshot, not the graduation event photograph. Display its unaltered source JPEG through a non-generative SVG red chroma key. The filter derives an opacity mask from red-minus-green chroma, erodes the mask slightly to remove fringe, and composites the source colors back through it. Preserve the compact gallery, wordmark fit and mobile layout.
