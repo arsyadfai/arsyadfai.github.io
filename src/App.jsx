@@ -1,4 +1,4 @@
-import {useEffect,useRef,useState,lazy,Suspense} from 'react'
+import {useEffect,useLayoutEffect,useRef,useState,lazy,Suspense} from 'react'
 import {ArrowDown,ArrowUpRight,ArrowRight,ArrowLeft,ArrowUp,Github,Mail,Menu,X,Globe2,MapPin,Pause,Play,ChevronDown,Copy,Check} from 'lucide-react'
 import gsap from 'gsap'
 import {ScrollTrigger} from 'gsap/ScrollTrigger'
@@ -21,6 +21,22 @@ function App(){
  const root=useRef(null),hero=useRef(null),stage=useRef(null),track=useRef(null),pin=useRef(null),st=useRef(null),bar=useRef(null),timer=useRef(null)
  const t=copy[lang],w=words[lang]
  useEffect(()=>{document.documentElement.lang=lang;document.title='Arrisyad Faizon — Full-stack Web Developer';try{localStorage.setItem('af-lang',lang)}catch{}},[lang])
+ useLayoutEffect(()=>{
+   const layer=root.current?.querySelector('.hero-title-layer'),stageEl=root.current?.querySelector('.portrait-stage')
+   if(!layer||!stageEl)return
+   let alive=true,raf=0
+   const fit=()=>{
+     if(!alive)return
+     const word=layer.querySelector('.portfolio-word'),outline=layer.querySelector('.portfolio-outline')
+     const width=Math.max(word.offsetWidth,outline.offsetWidth),size=parseFloat(getComputedStyle(word).fontSize)
+     const available=stageEl.clientWidth*.945
+     if(width>0&&size>0&&available>0&&Math.abs(width-available)>1.5)layer.style.setProperty('--word-size',(size*available/width).toFixed(2)+'px')
+   }
+   const schedule=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(fit)}
+   fit();const observer=new ResizeObserver(schedule);observer.observe(stageEl)
+   document.fonts?.ready.then(schedule)
+   return ()=>{alive=false;cancelAnimationFrame(raf);observer.disconnect()}
+ },[lang])
  useEffect(()=>{const onKey=e=>{if(e.key==='Escape')setMenu(false)};window.addEventListener('keydown',onKey);return()=>{window.removeEventListener('keydown',onKey);clearTimeout(timer.current)}},[])
  useGSAP(()=>{
    if(paused)return
@@ -30,9 +46,9 @@ function App(){
       .from('.portfolio-letter',{yPercent:115,rotate:4,stagger:.047,clearProps:'transform'})
       .from('.portrait-cutout',{y:58,opacity:0,duration:1.1,clearProps:'transform,opacity'},.18)
       .from('.hero-intro2',{y:19,opacity:0,stagger:.085,clearProps:'transform,opacity'},.36)
-    gsap.to('.portfolio-word',{xPercent:-7,yPercent:-12,scrollTrigger:{trigger:hero.current,start:'top top',end:'bottom top',scrub:.6}})
+    gsap.to('.portfolio-word',{yPercent:-10,scrollTrigger:{trigger:hero.current,start:'top top',end:'bottom top',scrub:.6}})
     gsap.to('.portrait-cutout',{yPercent:9,scrollTrigger:{trigger:hero.current,start:'top top',end:'bottom top',scrub:1}})
-    gsap.to('.portfolio-outline',{xPercent:8,scrollTrigger:{trigger:hero.current,start:'top top',end:'bottom top',scrub:1}})
+    gsap.to('.portfolio-outline',{yPercent:8,scrollTrigger:{trigger:hero.current,start:'top top',end:'bottom top',scrub:1}})
     gsap.to('.ticker-inner',{xPercent:-24,scrollTrigger:{trigger:'.ticker',start:'top bottom',end:'bottom top',scrub:1}})
     gsap.to(bar.current,{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.15}})
     gsap.utils.toArray('[data-reveal]').forEach(el=>gsap.from(el,{y:40,clipPath:'inset(0 0 12% 0)',duration:.8,ease:'power3.out',clearProps:'transform,clipPath',scrollTrigger:{trigger:el,start:'top 89%',once:true}}))

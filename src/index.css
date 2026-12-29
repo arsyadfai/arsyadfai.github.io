@@ -161,3 +161,16 @@
 @media(min-width:900px) and (max-height:740px){
 .hero-title-layer{top:4%}.hero-person{padding-bottom:18px}.hero-person .intro-role{margin-bottom:8px}.person-name{font-size:clamp(37px,4.55vw,62px);margin-bottom:10px}.person-copy{font-size:14px;line-height:1.4;margin-bottom:11px}
 }
+/* Fit both wordmarks to the actual stage after browser zoom / font loading.
+   Mask the whole word rather than clipping individual glyphs. */
+.hero-title-layer{--word-size:clamp(52px,14vw,220px)}
+.portfolio-word,.portfolio-outline,.portfolio-word.is-id,.portfolio-outline.is-id{
+  font-size:var(--word-size);width:max-content;max-width:none;
+  letter-spacing:-.043em;line-height:.98;white-space:nowrap;
+  padding-inline:.045em
+}
+.portfolio-word{overflow:visible;clip-path:inset(-.06em -.12em -.1em -.12em)}
+.portfolio-letter-mask{overflow:visible;padding:0;margin:0;flex:none}
+.portfolio-letter{display:inline-block}
+.portfolio-outline{top:104%;-webkit-text-stroke:1px #bb4b3147}
+@media(max-width:899px){.hero-title-layer{--word-size:16vw}}
