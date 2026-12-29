@@ -6,7 +6,7 @@
       "has": [
         {
           "type": "host",
-          "value": "arsyadfai-github-io\\.vercel\\.app"
+          "value": "arsyadfai-github-io.vercel.app"
         }
       ],
       "destination": "https://portfolio.arcapada.my.id/:path*",
