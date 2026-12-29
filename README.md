@@ -1,6 +1,18 @@
 # Arrisyad Faizon — Portfolio
 
-Bilingual personal portfolio for Arrisyad Faizon, built with React, Vite, Tailwind CSS v4 and GSAP. Selected work: Pundira (live application and isolated fictional demo), Digital Guestbook (internship), NEXORA (backend foundation in development), Sentosa Lite (prototype) and applied diabetes classification research.
+A bilingual personal portfolio built with React, Vite, Tailwind CSS v4 and GSAP.
+
+**Live portfolio:** https://arsyadfai-github-io.vercel.app/
+
+## Selected work
+
+- Pundira: live personal finance product and isolated fictional demo.
+- NEXORA: IT operations backend foundation currently in development.
+- Digital Guestbook: institutional project from an IT internship.
+- Sentosa Lite: clinic management prototype.
+- Diabetes classification: applied machine learning research, not a diagnostic tool.
+
+The interactive portfolio includes a draggable personal ID on a lanyard, scroll-linked horizontal project gallery, responsive mobile swipe controls, expandable project details, and natural Indonesian/English copy. Motion can be paused. Reduced-motion preferences are respected. The Pundira illustration contains fictional amounts, not real user records.
 
 ## Development
 
@@ -8,6 +20,7 @@ Bilingual personal portfolio for Arrisyad Faizon, built with React, Vite, Tailwi
 npm ci
 npm run dev
 npm run build
+npm run preview
 ```
 
-Deploy the `dist` output to the existing Vercel project. The site uses responsive layouts, bilingual copy, project filters and expandable case-study details, native links, scoped GSAP motion and reduced-motion fallback. Existing assets are retained. Pundira's dashboard graphic is explicitly an illustrative design with fictional data, not a claim about real users or records. See `docs/DESIGN-DNA.md` for design tokens and voice.
+Vercel automatically deploys the existing project from its production branch. The build output is `dist`. See `docs/PORTRAIT-DIRECTION.md` for the design evolution and interaction reference.
