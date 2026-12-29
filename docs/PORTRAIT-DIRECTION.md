@@ -1,0 +1,3 @@
+# Portrait-led portfolio hero
+The user preferred the previous warm cream, deep green-black and burnt orange palette but asked to replace the large 3D object with their own graduation portrait, isolated from its backdrop. The subject sits in front of animated PORTFOLIO lettering, separate from the readable name and introduction. The image was edited using the supplied photograph to remove its background and improve clarity; AI enhancement may infer small details from the low-resolution source.
+GSAP animates the wordmark letter by letter and applies subtle independent scroll parallax to the cutout and headline. The horizontal gallery and mobile swipe remain intact and motion remains optional. The former 3D dependency is removed, reducing the bundle.
