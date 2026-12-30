@@ -548,3 +548,59 @@
  .showcase .visual-body .terminal-card p{font-size:9px;padding:3px 0}
  .showcase .visual-body .nexora-caption{margin-top:3px;font-size:8px}
 }
+
+
+/* Distinct product accents: Singgah's warm architectural bronze and Sentosa's
+   cool clinical blue. Keep the shared frame, spacing and numbered watermark. */
+.showcase-singgah .showcase-visual{background:#855c3d;color:#fff4e5}
+.showcase-sentosa .showcase-visual{background:#c4dce5;color:#20384f}
+.showcase .home-visual .shot-window img{object-position:center 24%}
+.showcase-singgah .visual-body .shot-window{
+ border-color:#ead2b4;box-shadow:12px 14px 0 #e2b38545,0 16px 36px #38221560;
+}
+.showcase-sentosa .visual-body .shot-window{
+ border-color:#dceaf0;box-shadow:12px 14px 0 #6f9eaf32,0 16px 36px #20384f26;
+}
+@media(max-width:650px){
+ .showcase-singgah .visual-body .shot-window{box-shadow:5px 6px 0 #e2b38545,0 9px 18px #38221560}
+ .showcase-sentosa .visual-body .shot-window{box-shadow:5px 6px 0 #6f9eaf32,0 9px 18px #20384f26}
+}
+
+/* Keep the complete screenshot in its floating browser frame.
+   Size the frame from both available dimensions; never crop the UI. */
+.showcase .visual-body .image-visual {
+  container-type:size;
+  overflow:visible;
+}
+.image-visual { --shot-ratio:1.6; }
+.showcase-pundira .image-visual { --shot-ratio:1.5748; }
+.showcase-modellens .image-visual { --shot-ratio:1.52284; }
+.showcase-guestbook .image-visual { --shot-ratio:1.99203; }
+.showcase-singgah .image-visual { --shot-ratio:1.51515; }
+.showcase-sentosa .image-visual { --shot-ratio:1.78042; }
+.showcase .visual-body .image-visual .shot-window {
+  width:min(91%,calc((100cqh - 32px) * var(--shot-ratio)));
+  height:auto;
+  max-height:none;
+  flex:none;
+}
+.showcase .visual-body .image-visual .shot-window img {
+  display:block;
+  flex:none;
+  width:100%;
+  height:auto;
+  aspect-ratio:auto;
+  object-fit:contain;
+  object-position:center;
+}
+@media(max-width:650px) {
+  .showcase .showcase-visual{height:clamp(220px,63vw,300px)}
+  .showcase .visual-body{inset:16% 6% 17%}
+  .showcase .visual-body .image-visual .shot-window{
+    width:min(93%,calc((100cqh - 26px) * var(--shot-ratio)));
+  }
+  .showcase .visual-body .image-visual .shot-chrome{height:17px}
+}
+@media(hover:none),(pointer:coarse){
+  .showcase:hover .visual-body{transform:none}
+}
