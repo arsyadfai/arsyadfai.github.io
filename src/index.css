@@ -493,4 +493,7 @@
 
 .showcase-singgah .showcase-visual{background:#153549;color:#f3f0e7}
 
-.showcase-pundira .shot-window img{object-fit:contain;object-position:center top;background:#f6f5ef}
+/* Keep the actual Pundira screenshot edge-to-edge without side letterboxing. */
+.showcase-pundira .visual-body{inset:11% 0 10%}
+.showcase-pundira .visual-body .shot-window{width:100%;height:100%;transform:none;border-radius:0;border:0;box-shadow:none;background:#f6f5ef}
+.showcase-pundira .shot-window img{display:block;width:100%;height:calc(100% - 23px);object-fit:cover;object-position:center top;background:#f6f5ef}
