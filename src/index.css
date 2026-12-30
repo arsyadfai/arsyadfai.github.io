@@ -492,3 +492,5 @@
 @media(max-width:360px){.badge-hanger i{width:36px}}
 
 .showcase-singgah .showcase-visual{background:#153549;color:#f3f0e7}
+
+.showcase-pundira .shot-window img{object-fit:contain;object-position:center top;background:#f6f5ef}
