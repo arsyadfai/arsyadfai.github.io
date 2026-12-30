@@ -493,7 +493,24 @@
 
 .showcase-singgah .showcase-visual{background:#153549;color:#f3f0e7}
 
-/* Keep the actual Pundira screenshot edge-to-edge without side letterboxing. */
-.showcase-pundira .visual-body{inset:11% 0 10%}
-.showcase-pundira .visual-body .shot-window{width:100%;height:100%;transform:none;border-radius:0;border:0;box-shadow:none;background:#f6f5ef}
-.showcase-pundira .shot-window img{display:block;width:100%;height:calc(100% - 23px);object-fit:cover;object-position:center top;background:#f6f5ef}
+/* Pundira uses the same framed showcase grammar as the other projects.
+   An understated orbit and offset backing plate give the real UI depth. */
+.showcase-pundira .visual-body{inset:12% 6% 12%}
+.showcase-pundira .pundira-visual{position:relative;isolation:isolate}
+.showcase-pundira .pundira-visual::before{
+  content:'';position:absolute;inset:7% 3%;border:1px solid #a8c9b83b;
+  border-radius:50%;transform:rotate(-16deg);pointer-events:none;z-index:-1
+}
+.showcase-pundira .visual-body .shot-window{
+  width:91%;height:91%;max-width:none;transform:rotate(-3deg);
+  border:1px solid #d3ded0;border-radius:9px;background:#f6f5ef;
+  box-shadow:9px 11px 0 #82a99455,0 20px 36px #09281e66;
+}
+.showcase-pundira .shot-window img{
+  display:block;width:100%;height:calc(100% - 23px);
+  object-fit:cover;object-position:center top;background:#f6f5ef
+}
+@media(max-width:650px){
+  .showcase-pundira .visual-body{inset:13% 6% 13%}
+  .showcase-pundira .visual-body .shot-window{width:93%;height:92%;border-radius:6px;box-shadow:5px 6px 0 #82a99455,0 9px 18px #09281e66}
+}
