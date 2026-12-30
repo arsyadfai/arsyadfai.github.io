@@ -12,7 +12,7 @@ A bilingual personal portfolio built with React, Vite, Tailwind CSS v4 and GSAP.
 - Sentosa Lite: clinic management prototype.
 - Diabetes classification: applied machine learning research, not a diagnostic tool.
 
-The interactive portfolio includes a draggable personal ID on a lanyard, scroll-linked horizontal project gallery, responsive mobile swipe controls, expandable project details, and natural Indonesian/English copy. Motion can be paused. Reduced-motion preferences are respected. The Pundira illustration contains fictional amounts, not real user records.
+The interactive portfolio includes a draggable personal ID on a lanyard, scroll-linked horizontal project gallery, responsive mobile swipe controls, expandable project details, and natural Indonesian/English copy. Motion can be paused. Reduced-motion preferences are respected. The Pundira screenshot is from the live read-only demo with fictional data, not real user records.
 
 ## Development
 
