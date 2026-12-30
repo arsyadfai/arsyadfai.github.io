@@ -514,3 +514,37 @@
   .showcase-pundira .visual-body{inset:13% 6% 13%}
   .showcase-pundira .visual-body .shot-window{width:93%;height:92%;border-radius:6px;box-shadow:5px 6px 0 #82a99455,0 9px 18px #09281e66}
 }
+
+
+/* Project numbering: consistent editorial watermark behind every visual.
+   Reserve space at the bottom so the numeral remains visible on compact cards. */
+.showcase-visual .project-ghost{
+ position:absolute;right:12px;bottom:5px;line-height:.85;
+ font-family:var(--display);font-size:clamp(88px,13vw,168px);
+ font-weight:800;letter-spacing:-.075em;color:currentColor;
+ opacity:.19;z-index:1;pointer-events:none;user-select:none;
+}
+.showcase .visual-body{inset:12% 7% 23%;z-index:2}
+.showcase .visual-body .shot-window{
+ width:91%;max-width:none;height:91%;max-height:100%;
+ display:flex;flex-direction:column;overflow:hidden;
+ transform:rotate(-3deg);border-radius:9px;
+}
+.showcase .visual-body .shot-window img{
+ display:block;flex:1 1 auto;min-height:0;width:100%;height:auto;
+ object-fit:cover;object-position:center top;
+}
+.showcase .visual-body .shot-chrome{flex:none}
+.showcase .visual-body .nexora-visual{padding:4px 13px}
+.showcase .visual-body .nexora-type{font-size:clamp(35px,5vw,70px);margin-bottom:9px}
+.showcase .visual-body .terminal-card p{padding:5px}
+.showcase .visual-body .nexora-caption{margin-top:6px}
+@media(max-width:650px){
+ .showcase-visual .project-ghost{right:8px;bottom:4px;font-size:clamp(65px,20vw,93px);opacity:.21}
+ .showcase .visual-body{inset:13% 6% 25%}
+ .showcase .visual-body .shot-window{width:92%;height:94%;border-radius:6px}
+ .showcase .visual-body .nexora-visual{padding:0 7px}
+ .showcase .visual-body .nexora-type{font-size:28px;margin-bottom:4px}
+ .showcase .visual-body .terminal-card p{font-size:9px;padding:3px 0}
+ .showcase .visual-body .nexora-caption{margin-top:3px;font-size:8px}
+}
